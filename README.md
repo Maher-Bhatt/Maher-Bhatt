@@ -8,13 +8,13 @@
 [![Qavironel](https://img.shields.io/badge/qavironel.in-09090B?style=for-the-badge&logoColor=white)](https://www.qavironel.in)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-09090B?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/maher-bhatt-206035362)
 [![Email](https://img.shields.io/badge/Email-09090B?style=for-the-badge&logo=gmail&logoColor=white)](mailto:maherbhatt01@gmail.com)
-[![Credly](https://img.shields.io/badge/Credly_·_27+-09090B?style=for-the-badge&logo=credly&logoColor=white)](https://credly.com/users/maher-bhatt)
+[![Credly](https://img.shields.io/badge/Credly_·_28+-09090B?style=for-the-badge&logo=credly&logoColor=white)](https://credly.com/users/maher-bhatt)
 
 </div>
 
 <br/>
 
-I'm a B.Tech CSE student at ITM SLS Baroda University and the founder of **[Qavironel Technologies](https://www.qavironel.in)**, a design and engineering studio in Vadodara. I build AI systems, web products and Android tools, and I compete in security events. I work with AI tools, say so openly, and make sure I understand why my code works.
+I'm a B.Tech Computer Engineering student at ITM SLS Baroda University, Founder &amp; Lead Engineer at **[Qavironel Technologies](https://www.qavironel.in)**, and Founding Member &amp; COO at **Neurix Studio**. I build local-first AI systems, full-stack web products and Android tools, and I research AI/application security &amp; compete in CTFs. I work with AI tools, say so openly, and make sure I understand why my code works.
 
 <br/>
 
@@ -22,9 +22,10 @@ I'm a B.Tech CSE student at ITM SLS Baroda University and the founder of **[Qavi
 
 <br/><br/>
 
-<a href="https://apps.microsoft.com/detail/9P6HJPQZBGFQ"><img src="./assets/kalki.svg" alt="K.A.L.K.I.: personal AI assistant for Windows" width="100%"/></a>
+<a href="https://www.getkalki.xyz"><img src="./assets/kalki.svg" alt="K.A.L.K.I. v2.4.1: local-first AI desktop companion for Windows 10 and 11" width="100%"/></a>
 
 <p align="center">
+  <a href="https://www.getkalki.xyz"><b>getkalki.xyz</b></a> &nbsp;·&nbsp;
   <a href="https://apps.microsoft.com/detail/9P6HJPQZBGFQ"><b>Microsoft Store</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Maher-Bhatt/KALKI"><b>Source</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/Maher-Bhatt/KALKI/releases/latest"><img src="https://img.shields.io/github/v/release/Maher-Bhatt/KALKI?style=flat-square&label=release&color=E9B949&labelColor=09090B" alt="Latest release" valign="middle"/></a>
@@ -47,16 +48,16 @@ I'm a B.Tech CSE student at ITM SLS Baroda University and the founder of **[Qavi
 
 <img src="./assets/journey.svg" alt="Journey from 2025 to now" width="100%"/>
 
-<p align="center"><sub>Also: OSINT &amp; cybersecurity seminar at Jawahar Navodaya Vidyalaya · Winner, AI Meme Challenge (Raccoon AI) · Unreal Engine 3D game at Illuminati Game Jam</sub></p>
+<p align="center"><sub>Also: BSides Mumbai CTF7 (10/25 solved · 7 writeups) · Preprint: <i>Vibe Coding &amp; the Security Debt Crisis</i> (VIBE-SAFE) · OSINT &amp; security speaker at JNV · Winner, AI Meme Challenge · Illuminati Game Jam</sub></p>
 
 <br/>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,py,kotlin,java,cpp,react,nextjs,vite,tailwind&theme=dark" alt="TypeScript, JavaScript, Python, Kotlin, Java, C++, React, Next.js, Vite, Tailwind"/>
   <br/>
-  <img src="https://skillicons.dev/icons?i=threejs,nodejs,express,fastapi,supabase,firebase,postgres,docker,git,linux&theme=dark" alt="Three.js, Node.js, Express, FastAPI, Supabase, Firebase, PostgreSQL, Docker, Git, Linux"/>
+  <img src="https://skillicons.dev/icons?i=electron,threejs,nodejs,express,fastapi,sqlite,supabase,postgres,docker,git&theme=dark" alt="Electron, Three.js, Node.js, Express, FastAPI, SQLite, Supabase, PostgreSQL, Docker, Git"/>
 </p>
-<p align="center"><sub>AI: Groq · Ollama · Gemini · LLaMA 3.3 / 4 · RAG · multi-agent pipelines &nbsp;|&nbsp; Security: Burp Suite · Wireshark · Nmap · Shodan</sub></p>
+<p align="center"><sub>AI &amp; Desktop: Groq · Gemini · Ollama · Multi-agent pipelines · DPAPI · Clerk · Neon · Razorpay · Payload CMS &nbsp;|&nbsp; Security: Burp Suite · Wireshark · Nmap · Shodan</sub></p>
 
 <br/>
 

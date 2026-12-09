@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Civic Sathi: Four synchronised portals: citizen, municipal command centre, contractor and admin. Nearby reports merge into systemic issues with a risk score, on a GIS map. Role: Frontend Lead.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Civic Sathi: Four synchronised portals: citizen, municipal command centre, contractor and admin. Nearby reports merge into systemic issues with a risk score, on a GIS map across 4 cities.">
 <style>
 text{font-family:'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
 .mono{font-family:'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace}
@@ -59,10 +59,10 @@ text{font-family:'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,'Sego
 <text class="mono" x="32" y="36" font-size="10" letter-spacing="1.2" fill="#56565F">EN · HI · GU · MR · KN</text></g>
 <line x1="0" y1="214" x2="600" y2="214" stroke="#1F1F25"/>
 <text class="mono" x="32" y="250" font-size="11" letter-spacing="2" fill="#5BB8C4">03  /  CIVIC PLATFORM · SIH 2026</text>
-<circle cx="568" cy="246" r="3.2" fill="#56565F"/><text class="mono" x="556" y="250" text-anchor="end" font-size="10" letter-spacing="1.4" fill="#56565F">NEXT ROUND</text>
+<circle cx="568" cy="246" r="3.2" fill="#6FCF97"/><text class="mono" x="556" y="250" text-anchor="end" font-size="10" letter-spacing="1.4" fill="#56565F">TEAM VERTEX · LIVE</text>
 <text x="32" y="282" font-size="27" font-weight="650" letter-spacing="-.6" fill="#EDEDEF">Civic Sathi</text>
 <text x="568" y="282" text-anchor="end" font-size="20" fill="#56565F">↗</text>
-<text x="32" y="310" font-size="15.5" fill="#8E8E98">Four synchronised portals: citizen, municipal command centre,</text><text x="32" y="333" font-size="15.5" fill="#8E8E98">contractor and admin. Nearby reports merge into systemic</text><text x="32" y="356" font-size="15.5" fill="#8E8E98">issues with a risk score, on a GIS map. Role: Frontend Lead.</text>
+<text x="32" y="310" font-size="15.5" fill="#8E8E98">Four synchronised portals: citizen, municipal command centre,</text><text x="32" y="333" font-size="15.5" fill="#8E8E98">contractor and admin. Nearby reports merge into systemic</text><text x="32" y="356" font-size="15.5" fill="#8E8E98">issues with a risk score, on a GIS map across 4 cities.</text>
 <rect x="32.0" y="386" width="79.6" height="24" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".09"/><text class="mono" x="71.8" y="402" text-anchor="middle" font-size="12" fill="#8E8E98">React 19</text><rect x="119.6" y="386" width="72.4" height="24" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".09"/><text class="mono" x="155.8" y="402" text-anchor="middle" font-size="12" fill="#8E8E98">FastAPI</text><rect x="200.0" y="386" width="115.6" height="24" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".09"/><text class="mono" x="257.8" y="402" text-anchor="middle" font-size="12" fill="#8E8E98">Neon Postgres</text><rect x="323.6" y="386" width="72.4" height="24" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".09"/><text class="mono" x="359.8" y="402" text-anchor="middle" font-size="12" fill="#8E8E98">Leaflet</text>
 <rect width="600" height="440" filter="url(#g)"/>
 </g>

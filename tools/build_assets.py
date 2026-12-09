@@ -28,10 +28,10 @@ GO = "#6FCF97"
 # key, name, descriptor, accent
 PROJECTS = [
     ("qavironel", "Qavironel", "STUDIO · FOUNDER", "#EE5216"),
-    ("kalki", "K.A.L.K.I.", "AI ASSISTANT", "#E9B949"),
+    ("kalki", "K.A.L.K.I.", "WINDOWS AI · v2.4.1", "#E9B949"),
     ("codedroid", "CodeDroid", "ANDROID IDE", "#7FC8A0"),
     ("civic", "Civic Sathi", "CIVIC PLATFORM", "#5BB8C4"),
-    ("portfolio", "maherbhatt.me", "CINEMATIC PORTFOLIO", "#A99BF0"),
+    ("portfolio", "maherbhatt.me", "PORTFOLIO · WRITEUPS", "#A99BF0"),
     ("campus", "CampusLoop", "CAMPUS PLATFORM", "#7AA7F5"),
     ("ztees", "Z Tees", "CLIENT · STREETWEAR", "#E88A8A"),
     ("cip", "Classic Infra", "CLIENT · INFRASTRUCTURE", "#D2B48C"),
@@ -186,8 +186,8 @@ def hero():
         pill_el.append(f'<text class="mono" x="{tx:.1f}" y="423.5" font-size="11.5" fill="{INK if dot else MUTED}">{t}</text>')
         x += w + gap
 
-    stats = [("Microsoft Store", "K.A.L.K.I. PUBLISHED"), ("2nd place", "BSIDES BUG BOUNTY"),
-             ("SIH 2026", "CIVIC SATHI · NEXT ROUND"), ("27+", "VERIFIED CREDENTIALS")]
+    stats = [("Microsoft Store", "K.A.L.K.I. v2.4.1 · LIVE"), ("BSides CTFs", "2ND BOUNTY · MUMBAI CTF7"),
+             ("SIH 2026", "CIVIC SATHI · TEAM VERTEX"), ("28+", "VERIFIED CREDENTIALS")]
     st_el = []
     for i, (v, l) in enumerate(stats):
         cx = 150 + i * 300
@@ -294,9 +294,9 @@ def qavironel():
 def kalki():
     W, H = 1200, 520
     a = ACC["kalki"]
-    CY = 15  # seconds per full cycle through the five destinations
-    dests = ["Ask", "Today", "Memory", "Workbench", "Security"]
-    wx, wy, ww, wh = 610, 56, 540, 410
+    CY = 15  # seconds per full cycle through the five surfaces
+    dests = ["Home", "Notch", "Pets", "Music", "Shield"]
+    wx, wy, ww, wh = 610, 62, 540, 404
     sx = wx + 16  # sidebar x
     css = [f"""
 .hl{{animation:hl {CY}s {EASE} infinite}}
@@ -304,11 +304,13 @@ def kalki():
 .p1,.p2,.p3,.p4{{opacity:0}}
 .wave{{transform-box:fill-box;transform-origin:center;animation:wave 1s ease-in-out infinite alternate}}
 @keyframes wave{{from{{transform:scaleY(.3)}}to{{transform:scaleY(1)}}}}
+.bob{{animation:bob 2.2s ease-in-out infinite alternate}}
+@keyframes bob{{from{{transform:translateY(0)}}to{{transform:translateY(-4px)}}}}
 """]
     for i in range(5):
         s0, s1 = i * 20, i * 20 + 20
         if i == 0:
-            kf = f"0%,18%{{opacity:1}}20%,98%{{opacity:0}}100%{{opacity:1}}"
+            kf = "0%,18%{opacity:1}20%,98%{opacity:0}100%{opacity:1}"
         else:
             kf = f"0%,{s0 - 1}%{{opacity:0}}{s0 + 1}%,{s1 - 2}%{{opacity:1}}{s1}%,100%{{opacity:0}}"
         css.append(f".p{i}{{animation:p{i} {CY}s linear infinite}}@keyframes p{i}{{{kf}}}")
@@ -317,15 +319,15 @@ def kalki():
         f'<text x="{sx + 30}" y="{wy + 86 + i * 38}" font-size="13.5" fill="{INK if i == 0 else MUTED}">{t}</text>'
         f'<circle cx="{sx + 16}" cy="{wy + 81 + i * 38}" r="3" fill="{MUTED}" fill-opacity=".6"/>'
         for i, t in enumerate(dests))
-    models = ["Groq · LLaMA 3.3", "Ollama · offline", "Gemini", "Claude", "OpenAI"]
+    modes = ["v2.4.1 · Local-First", "Free · Forever Local", "Pro · ₹299 / $6.99", "Ultra · ₹799 / $24.99", "DPAPI · AES-256-GCM"]
     mcss = []
-    for i, m in enumerate(models):
+    for i, m in enumerate(modes):
         s0, s1 = i * 20, i * 20 + 20
-        kf = (f"0%,18%{{opacity:1}}20%,98%{{opacity:0}}100%{{opacity:1}}" if i == 0
+        kf = ("0%,18%{opacity:1}20%,98%{opacity:0}100%{opacity:1}" if i == 0
               else f"0%,{s0 - 1}%{{opacity:0}}{s0 + 1}%,{s1 - 2}%{{opacity:1}}{s1}%,100%{{opacity:0}}")
         mcss.append(f".m{i}{{animation:m{i} {CY}s linear infinite}}@keyframes m{i}{{{kf}}}" + ("" if i == 0 else f".m{i}{{opacity:0}}"))
     css += mcss
-    model_el = "".join(f'<text class="mono m{i}" x="{wx + ww - 84}" y="{wy + 27}" text-anchor="middle" font-size="10.5" fill="{INK}">{m}</text>' for i, m in enumerate(models))
+    model_el = "".join(f'<text class="mono m{i}" x="{wx + ww - 90}" y="{wy + 27}" text-anchor="middle" font-size="10" fill="{INK}">{m}</text>' for i, m in enumerate(modes))
 
     cx0 = wx + 168  # content x
     cw = wx + ww - 20 - cx0
@@ -333,68 +335,95 @@ def kalki():
     def bar(x, y, w, op=.09):
         return f'<rect x="{x}" y="{y}" width="{w}" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="{op}"/>'
 
-    p_ask = f"""<g class="p0">
-<rect x="{cx0 + cw - 250}" y="{wy + 66}" width="250" height="34" rx="12" fill="{a}" fill-opacity=".14"/>
-<text x="{cx0 + cw - 238}" y="{wy + 88}" font-size="12.5" fill="{INK}">Plan my day around the 3 pm review</text>
-<circle cx="{cx0 + 10}" cy="{wy + 128}" r="9" fill="{a}" fill-opacity=".25"/><text class="mono" x="{cx0 + 10}" y="{wy + 132}" text-anchor="middle" font-size="9" fill="{a}">K</text>
-{bar(cx0 + 28, wy + 122, 300)}{bar(cx0 + 28, wy + 138, 260)}{bar(cx0 + 28, wy + 154, 220)}
-<g transform="translate({cx0 + 28},{wy + 176})">{''.join(f'<rect x="{i * 34}" y="0" width="30" height="42" rx="6" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".08"/>' for i in range(3))}</g>
-<rect x="{cx0}" y="{wy + wh - 70}" width="{cw}" height="40" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".1"/>
-<text x="{cx0 + 16}" y="{wy + wh - 45}" font-size="12.5" fill="{DIM}">Ask KALKI anything…</text>
-<g transform="translate({cx0 + cw - 66},{wy + wh - 58})">{''.join(f'<rect class="wave" x="{i * 6}" y="{8 - h / 2}" width="2.5" height="{h}" rx="1.2" fill="{a}" style="animation-delay:-{i * .12:.2f}s"/>' for i, h in enumerate([6, 12, 18, 10, 16, 8, 12]))}</g>
-</g>"""
-    agenda = [("09:30", "Deep work: thesis draft", False), ("13:00", "Lunch", False), ("15:00", "Design review", True), ("17:30", "Gym", False)]
-    p_today = f"""<g class="p1"><text x="{cx0}" y="{wy + 84}" font-size="15" font-weight="600" fill="{INK}">Today</text>
-{''.join(f'<rect x="{cx0}" y="{wy + 100 + i * 48}" width="{cw}" height="40" rx="10" fill="{a if hi else "#FFFFFF"}" fill-opacity="{.12 if hi else .03}" stroke="{a if hi else "#FFFFFF"}" stroke-opacity="{.5 if hi else .08}"/><text class="mono" x="{cx0 + 14}" y="{wy + 125 + i * 48}" font-size="11" fill="{a if hi else MUTED}">{t}</text><text x="{cx0 + 74}" y="{wy + 125 + i * 48}" font-size="13" fill="{INK}">{n}</text>' for i, (t, n, hi) in enumerate(agenda))}
-<text class="mono" x="{cx0}" y="{wy + 316}" font-size="10" letter-spacing="1.2" fill="{DIM}">FOCUS SESSION · 50 MIN</text>
-<rect x="{cx0}" y="{wy + 326}" width="{cw}" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".07"/><rect x="{cx0}" y="{wy + 326}" width="{cw * .62:.0f}" height="5" rx="2.5" fill="{a}"/></g>"""
-    mems = ["Prefers concise answers", "Exam: DBMS on Dec 12", "Uses VS Code + PowerShell", "Studio: Qavironel"]
-    p_mem = f"""<g class="p2"><text x="{cx0}" y="{wy + 84}" font-size="15" font-weight="600" fill="{INK}">Memory</text>
-{''.join(f'<rect x="{cx0 + (i % 2) * (cw / 2 + 5):.0f}" y="{wy + 100 + (i // 2) * 74}" width="{cw / 2 - 5:.0f}" height="64" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/><text x="{cx0 + 12 + (i % 2) * (cw / 2 + 5):.0f}" y="{wy + 126 + (i // 2) * 74}" font-size="12" fill="{INK}">{m}</text>{bar(cx0 + 12 + (i % 2) * (cw / 2 + 5), wy + 140 + (i // 2) * 74, 90, .07)}' for i, m in enumerate(mems))}
-<rect x="{cx0}" y="{wy + 262}" width="{cw}" height="38" rx="10" fill="{a}" fill-opacity=".08" stroke="{a}" stroke-opacity=".3"/>
-<path d="M{cx0 + 16},{wy + 279} h10 v9 h-10 z M{cx0 + 18},{wy + 279} v-3 a3,3 0 0 1 6,0 v3" fill="none" stroke="{a}" stroke-width="1.4"/>
-<text class="mono" x="{cx0 + 36}" y="{wy + 286}" font-size="10.5" fill="{a}">Encrypted on this PC with Windows DPAPI</text></g>"""
-    p_work = f"""<g class="p3"><text x="{cx0}" y="{wy + 84}" font-size="15" font-weight="600" fill="{INK}">Workbench</text>
-<rect x="{cx0}" y="{wy + 100}" width="{cw}" height="92" rx="10" fill="#000" fill-opacity=".35" stroke="#FFFFFF" stroke-opacity=".08"/>
-<text class="mono" x="{cx0 + 14}" y="{wy + 126}" font-size="11" fill="{MUTED}">$ <tspan fill="{INK}">winget upgrade --all</tspan></text>
-<text class="mono" x="{cx0 + 14}" y="{wy + 148}" font-size="11" fill="{DIM}">12 packages can be upgraded</text>
-<text class="mono" x="{cx0 + 14}" y="{wy + 170}" font-size="11" fill="{DIM}">waiting for approval…</text>
-<rect x="{cx0}" y="{wy + 210}" width="{cw}" height="104" rx="12" fill="{PANEL}" stroke="{a}" stroke-opacity=".55"/>
-<text class="mono" x="{cx0 + 16}" y="{wy + 236}" font-size="10" letter-spacing="1.4" fill="{a}">APPROVAL NEEDED</text>
-<text x="{cx0 + 16}" y="{wy + 258}" font-size="13" fill="{INK}">Run a command that changes installed apps?</text>
-<rect x="{cx0 + cw - 196}" y="{wy + 274}" width="84" height="28" rx="8" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".12"/><text x="{cx0 + cw - 154}" y="{wy + 292}" text-anchor="middle" font-size="12" fill="{MUTED}">Deny</text>
-<rect x="{cx0 + cw - 102}" y="{wy + 274}" width="86" height="28" rx="8" fill="{a}"/><text x="{cx0 + cw - 59}" y="{wy + 292}" text-anchor="middle" font-size="12" font-weight="600" fill="{BG}">Approve</text></g>"""
-    scans = [("Webscan · headers & TLS", .86), ("CVE intel · 3 matches", .64), ("Shodan OSINT · exposure", .48)]
-    css.append(f"@keyframes fill{{0%,80%{{transform:scaleX(0)}}88%,99%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}.fill{{transform-box:fill-box;transform-origin:left;animation:fill {CY}s {EASE} infinite}}")
-    p_sec = f"""<g class="p4"><text x="{cx0}" y="{wy + 84}" font-size="15" font-weight="600" fill="{INK}">Security</text>
-{''.join(f'<text x="{cx0}" y="{wy + 122 + i * 56}" font-size="12.5" fill="{INK}">{t}</text><rect x="{cx0}" y="{wy + 132 + i * 56}" width="{cw}" height="6" rx="3" fill="#FFFFFF" fill-opacity=".07"/><rect class="fill" x="{cx0}" y="{wy + 132 + i * 56}" width="{cw * v:.0f}" height="6" rx="3" fill="{a}" style="animation-delay:{i * .25:.2f}s"/>' for i, (t, v) in enumerate(scans))}
-<text class="mono" x="{cx0}" y="{wy + 312}" font-size="10" letter-spacing="1.2" fill="{DIM}">ONLY ON SYSTEMS YOU OWN OR ARE AUTHORISED TO TEST</text></g>"""
+    # Dynamic Island Notch floating above the window
+    nx, ny, nw, nh = wx + 132, 22, 276, 30
+    notch = f"""<rect x="{nx}" y="{ny}" width="{nw}" height="{nh}" rx="15" fill="{PANEL}" stroke="{a}" stroke-opacity=".45"/>
+<circle cx="{nx + 18}" cy="{ny + 15}" r="3.5" fill="{GO}"/>
+<text class="mono" x="{nx + 30}" y="{ny + 18.5}" font-size="10" fill="{INK}">Notch · Focus 25:00</text>
+<g transform="translate({nx + nw - 60},{ny + 7})">{''.join(f'<rect class="wave" x="{i * 6}" y="{8 - h / 2}" width="2.5" height="{h}" rx="1.2" fill="{a}" style="animation-delay:-{i * .12:.2f}s"/>' for i, h in enumerate([6, 12, 16, 10, 14, 8, 12]))}</g>"""
 
-    window = f"""<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16" fill="{PANEL}" stroke="#FFFFFF" stroke-opacity=".1"/>
+    p_home = f"""<g class="p0">
+<rect x="{cx0 + cw - 242}" y="{wy + 64}" width="242" height="34" rx="12" fill="{a}" fill-opacity=".14"/>
+<text x="{cx0 + cw - 230}" y="{wy + 85}" font-size="12" fill="{INK}">Awaaz 40 kar do · play Lo-Fi</text>
+<circle cx="{cx0 + 10}" cy="{wy + 124}" r="9" fill="{a}" fill-opacity=".25"/><text class="mono" x="{cx0 + 10}" y="{wy + 128}" text-anchor="middle" font-size="9" fill="{a}">K</text>
+{bar(cx0 + 28, wy + 118, 290)}{bar(cx0 + 28, wy + 134, 240)}
+<rect x="{cx0}" y="{wy + 160}" width="{cw / 2 - 5:.0f}" height="64" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text class="mono" x="{cx0 + 12}" y="{wy + 182}" font-size="9.5" letter-spacing="1.2" fill="{a}">FOCUS TIMER</text>
+<text x="{cx0 + 12}" y="{wy + 207}" font-size="17" font-weight="650" fill="{INK}">25:00 · Deep</text>
+<rect x="{cx0 + cw / 2 + 5:.0f}" y="{wy + 160}" width="{cw / 2 - 5:.0f}" height="64" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text class="mono" x="{cx0 + cw / 2 + 17:.0f}" y="{wy + 182}" font-size="9.5" letter-spacing="1.2" fill="{MUTED}">PC TELEMETRY</text>
+<text x="{cx0 + cw / 2 + 17:.0f}" y="{wy + 207}" font-size="14" fill="{INK}">CPU 12% · GPU 38°C</text>
+<rect x="{cx0}" y="{wy + 240}" width="{cw}" height="32" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text class="mono" x="{cx0 + 14}" y="{wy + 260}" font-size="10.5" fill="{MUTED}">9 languages · EN · HI · ES · FR · DE · JA · NL</text>
+<rect x="{cx0}" y="{wy + wh - 66}" width="{cw}" height="40" rx="12" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".1"/>
+<text x="{cx0 + 16}" y="{wy + wh - 41}" font-size="12" fill="{DIM}">Hold Mouse 5 to talk or ask KALKI…</text>
+<g transform="translate({cx0 + cw - 66},{wy + wh - 54})">{''.join(f'<rect class="wave" x="{i * 6}" y="{8 - h / 2}" width="2.5" height="{h}" rx="1.2" fill="{a}" style="animation-delay:-{i * .12:.2f}s"/>' for i, h in enumerate([6, 12, 18, 10, 16, 8, 12]))}</g>
+</g>"""
+
+    tiles = [("Voice", "Hold-to-talk", True), ("Music", "Synced lyrics", False), ("Focus", "DND ring", False),
+             ("Clipboard", "10 items", False), ("File Shelf", "Drag & drop", False), ("App Scene", "0.85% CPU", False)]
+    p_notch = f"""<g class="p1"><text x="{cx0}" y="{wy + 82}" font-size="15" font-weight="600" fill="{INK}">Dynamic Island Notch</text>
+<text class="mono" x="{cx0 + cw}" y="{wy + 82}" text-anchor="end" font-size="10" fill="{a}">AUTO-HIDES IN FULLSCREEN</text>
+{''.join(f'<rect x="{cx0 + (i % 2) * (cw / 2 + 5):.0f}" y="{wy + 100 + (i // 2) * 66}" width="{cw / 2 - 5:.0f}" height="56" rx="10" fill="{a if hi else "#FFFFFF"}" fill-opacity="{.12 if hi else .03}" stroke="{a if hi else "#FFFFFF"}" stroke-opacity="{.5 if hi else .08}"/><text x="{cx0 + 12 + (i % 2) * (cw / 2 + 5):.0f}" y="{wy + 124 + (i // 2) * 66}" font-size="12.5" font-weight="600" fill="{INK}">{t}</text><text class="mono" x="{cx0 + 12 + (i % 2) * (cw / 2 + 5):.0f}" y="{wy + 142 + (i // 2) * 66}" font-size="10" fill="{a if hi else MUTED}">{s}</text>' for i, (t, s, hi) in enumerate(tiles))}
+<rect x="{cx0}" y="{wy + 306}" width="{cw}" height="34" rx="10" fill="{a}" fill-opacity=".08" stroke="{a}" stroke-opacity=".3"/>
+<text class="mono" x="{cx0 + 14}" y="{wy + 327}" font-size="10.5" fill="{a}">12 customizable smoked-glass tiles · DPI-aware overlay</text></g>"""
+
+    pets = [("Bolt", "FREE", a), ("Cat", "PRO", "#7AA7F5"), ("Dog", "PRO", "#7AA7F5"),
+            ("Fox", "ULTRA", "#A99BF0"), ("Bunny", "ULTRA", "#A99BF0"), ("Panda", "ULTRA", "#A99BF0")]
+    p_pets = f"""<g class="p2"><text x="{cx0}" y="{wy + 82}" font-size="15" font-weight="600" fill="{INK}">6 Dressable Pets · 12 Scenes</text>
+{''.join(f'<rect x="{cx0 + (i % 3) * (cw / 3 + 3):.0f}" y="{wy + 100 + (i // 3) * 68}" width="{cw / 3 - 5:.0f}" height="58" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="{c if i == 0 else "#FFFFFF"}" stroke-opacity="{.45 if i == 0 else .08}"/><circle class="bob" cx="{cx0 + 20 + (i % 3) * (cw / 3 + 3):.0f}" cy="{wy + 129 + (i // 3) * 68}" r="7" fill="{c}" fill-opacity=".28" stroke="{c}"/><text x="{cx0 + 34 + (i % 3) * (cw / 3 + 3):.0f}" y="{wy + 126 + (i // 3) * 68}" font-size="12" font-weight="600" fill="{INK}">{p}</text><text class="mono" x="{cx0 + 34 + (i % 3) * (cw / 3 + 3):.0f}" y="{wy + 142 + (i // 3) * 68}" font-size="9" fill="{c}">{tier}</text>' for i, (p, tier, c) in enumerate(pets))}
+<text class="mono" x="{cx0}" y="{wy + 256}" font-size="10" letter-spacing="1.2" fill="{DIM}">44 POSES · HOODIES · GOGGLES · WATCH · KICKS</text>
+<rect x="{cx0}" y="{wy + 270}" width="{cw}" height="68" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text x="{cx0 + 14}" y="{wy + 296}" font-size="12.5" fill="{INK}">12 Animated Scenes &amp; 13 Palettes</text>
+<text class="mono" x="{cx0 + 14}" y="{wy + 318}" font-size="10" fill="{MUTED}">Campfire · Neon Drive · Aurora · Deep Space · Sakura</text></g>"""
+
+    p_music = f"""<g class="p3"><text x="{cx0}" y="{wy + 82}" font-size="15" font-weight="600" fill="{INK}">Music Studio &amp; Taste</text>
+<rect x="{cx0}" y="{wy + 100}" width="{cw}" height="82" rx="12" fill="{a}" fill-opacity=".1" stroke="{a}" stroke-opacity=".35"/>
+<text class="mono" x="{cx0 + 14}" y="{wy + 124}" font-size="10" letter-spacing="1.2" fill="{a}">NOW PLAYING · BEAT-SYNCED</text>
+<text x="{cx0 + 14}" y="{wy + 148}" font-size="14" font-weight="600" fill="{INK}">Midnight Coding · LRCLIB Lyrics</text>
+<text class="mono" x="{cx0 + 14}" y="{wy + 168}" font-size="10.5" fill="{MUTED}">Spotify · Apple Music · YouTube · Offline MP3</text>
+<g transform="translate({cx0 + cw - 66},{wy + 130})">{''.join(f'<rect class="wave" x="{i * 6}" y="{8 - h / 2}" width="2.5" height="{h}" rx="1.2" fill="{a}" style="animation-delay:-{i * .1:.2f}s"/>' for i, h in enumerate([8, 16, 12, 20, 14, 18, 10]))}</g>
+<rect x="{cx0}" y="{wy + 198}" width="{cw}" height="64" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text x="{cx0 + 14}" y="{wy + 224}" font-size="12.5" fill="{INK}">"Play this on Spotify" / "What was that song?"</text>
+<text class="mono" x="{cx0 + 14}" y="{wy + 245}" font-size="10" fill="{MUTED}">WinRT SMTC seek · per-app volume · voice playlists</text>
+<rect x="{cx0}" y="{wy + 278}" width="{cw}" height="52" rx="10" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text x="{cx0 + 14}" y="{wy + 302}" font-size="12" fill="{INK}">No-repeat routines &amp; natural power control</text>
+<text class="mono" x="{cx0 + 14}" y="{wy + 319}" font-size="10" fill="{DIM}">shutdown / sleep / lock countdowns with voice cancel</text></g>"""
+
+    scans = [("Website Scan · 41 checks → Grade A+", .92), ("Link Safety · RDAP + phish guard", .78), ("Defender & Quarantine Vault", .66)]
+    css.append(f"@keyframes fill{{0%,80%{{transform:scaleX(0)}}88%,99%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}.fill{{transform-box:fill-box;transform-origin:left;animation:fill {CY}s {EASE} infinite}}")
+    p_sec = f"""<g class="p4"><text x="{cx0}" y="{wy + 82}" font-size="15" font-weight="600" fill="{INK}">Shield &amp; Local Vault</text>
+{''.join(f'<text x="{cx0}" y="{wy + 120 + i * 54}" font-size="12.5" fill="{INK}">{t}</text><rect x="{cx0}" y="{wy + 130 + i * 54}" width="{cw}" height="6" rx="3" fill="#FFFFFF" fill-opacity=".07"/><rect class="fill" x="{cx0}" y="{wy + 130 + i * 54}" width="{cw * v:.0f}" height="6" rx="3" fill="{a}" style="animation-delay:{i * .25:.2f}s"/>' for i, (t, v) in enumerate(scans))}
+<rect x="{cx0}" y="{wy + 286}" width="{cw}" height="44" rx="10" fill="{a}" fill-opacity=".08" stroke="{a}" stroke-opacity=".3"/>
+<text class="mono" x="{cx0 + 14}" y="{wy + 312}" font-size="10.5" fill="{a}">SQLite + DPAPI + AES-256-GCM · Local stays free forever</text></g>"""
+
+    window = f"""{notch}<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16" fill="{PANEL}" stroke="#FFFFFF" stroke-opacity=".1"/>
 <line x1="{wx}" y1="{wy + 44}" x2="{wx + ww}" y2="{wy + 44}" stroke="#FFFFFF" stroke-opacity=".07"/>
 <circle cx="{wx + 20}" cy="{wy + 22}" r="5" fill="#FFFFFF" fill-opacity=".12"/><circle cx="{wx + 38}" cy="{wy + 22}" r="5" fill="#FFFFFF" fill-opacity=".12"/><circle cx="{wx + 56}" cy="{wy + 22}" r="5" fill="#FFFFFF" fill-opacity=".12"/>
-<text class="mono" x="{wx + 84}" y="{wy + 27}" font-size="11" letter-spacing="2" fill="{MUTED}">KALKI</text>
-<rect x="{wx + ww - 160}" y="{wy + 11}" width="152" height="23" rx="11.5" fill="#FFFFFF" fill-opacity=".04" stroke="{a}" stroke-opacity=".4"/>
-<circle cx="{wx + ww - 148}" cy="{wy + 22.5}" r="3" fill="{GO}"/>{model_el}
+<text class="mono" x="{wx + 80}" y="{wy + 27}" font-size="11" letter-spacing="2" fill="{MUTED}">KALKI</text>
+<rect x="{wx + ww - 172}" y="{wy + 11}" width="160" height="23" rx="11.5" fill="#FFFFFF" fill-opacity=".04" stroke="{a}" stroke-opacity=".4"/>
+<circle cx="{wx + ww - 160}" cy="{wy + 22.5}" r="3" fill="{GO}"/>{model_el}
 <line x1="{wx + 152}" y1="{wy + 44}" x2="{wx + 152}" y2="{wy + wh}" stroke="#FFFFFF" stroke-opacity=".07"/>
 <rect class="hl" x="{sx}" y="{wy + 66}" width="122" height="30" rx="8" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-opacity=".35"/>
 {side}
 <rect x="{sx}" y="{wy + wh - 46}" width="122" height="28" rx="8" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
-<text class="mono" x="{sx + 61}" y="{wy + wh - 28}" text-anchor="middle" font-size="10.5" fill="{MUTED}">Ctrl K  ·  palette</text>
-{p_ask}{p_today}{p_mem}{p_work}{p_sec}"""
-    desc = ["A personal AI assistant that lives on your Windows PC.", "Ask, plan your day, remember and automate, with the model",
-            "you choose: Groq, Gemini, OpenAI, Claude or fully offline", "Ollama. Memories and keys are DPAPI-encrypted on the PC,",
-            "and every consequential action waits for your approval."]
+<text class="mono" x="{sx + 61}" y="{wy + wh - 28}" text-anchor="middle" font-size="10" fill="{MUTED}">Store · 9P6HJPQZBGFQ</text>
+{p_home}{p_notch}{p_pets}{p_music}{p_sec}"""
+    desc = ["A local-first AI companion for Windows 10 and 11.",
+            "Hold a key to speak in 9 languages, control music and",
+            "focus from a top-edge Dynamic Island notch, keep six",
+            "dressable desktop pets, and run Shield security scans.",
+            "Local features stay free forever; keys use Windows DPAPI."]
     desc_el = "".join(f'<text x="56" y="{196 + i * 25}" font-size="16.5" fill="{MUTED}">{l}</text>' for i, l in enumerate(desc))
-    feats = ["5 destinations", "Voice + PWA HUD", "Telegram control", "Approval queue"]
-    inner = f"""<text class="mono" x="56" y="76" font-size="12" letter-spacing="2.4" fill="{a}">01  /  FLAGSHIP · MICROSOFT STORE · OPEN SOURCE</text>
+    feats = ["Notch HUD", "6 Pets · 12 Scenes", "9-Lang Voice", "Shield Scan"]
+    inner = f"""<text class="mono" x="56" y="76" font-size="12" letter-spacing="2.4" fill="{a}">01  /  FLAGSHIP · v2.4.1 · MICROSOFT STORE · GETKALKI.XYZ</text>
 <text x="56" y="146" font-size="58" font-weight="700" letter-spacing="-2" fill="{INK}">K.A.L.K.I.</text>
 {desc_el}
 {chips(feats, 348, x=56, size=11.5)}
-{chips(["Python", "Groq", "Ollama", "DPAPI", "WinUI"], 420, x=56)}
-<text class="mono" x="56" y="476" font-size="10" letter-spacing="1.4" fill="{DIM}">2025 – 2026  ·  v1.5.0 ON GITHUB RELEASES</text>
+{chips(["Electron 45", "React 19", "FastAPI", "Next.js 16", "Neon", "DPAPI"], 420, x=56)}
+<text class="mono" x="56" y="476" font-size="10" letter-spacing="1.4" fill="{DIM}">2025 – 2026  ·  v2.4.1 ON MICROSOFT STORE &amp; GETKALKI.XYZ</text>
 {window}"""
-    return svg(W, H, "K.A.L.K.I.: personal AI assistant for Windows with Ask, Today, Memory, Workbench and Security, any model or fully offline, DPAPI-encrypted memory and an approval queue.",
+    return svg(W, H, "K.A.L.K.I. v2.4.1: local-first AI desktop companion for Windows 10 and 11 with Dynamic Island Notch, 6 dressable pets, 12 live scenes, 9-language voice control, Music Studio and Shield security.",
                frame(W, H, a, inner, glow_at=("75%", "45%", "55%"), glow_op=.14), "\n".join(css))
 
 
@@ -489,15 +518,15 @@ def civic():
     illus = f"""{hulls}{''.join(dots)}
 <text class="mono" x="568" y="36" text-anchor="end" font-size="10" fill="{DIM}">HDBSCAN · triage → route</text>
 <text class="mono" x="32" y="36" font-size="10" letter-spacing="1.2" fill="{DIM}">{langs}</text>"""
-    return card("03", "civic", "CIVIC PLATFORM · SIH 2026", "NEXT ROUND", "Civic Sathi",
+    return card("03", "civic", "CIVIC PLATFORM · SIH 2026", "TEAM VERTEX · LIVE", "Civic Sathi",
                 ["Four synchronised portals: citizen, municipal command centre,", "contractor and admin. Nearby reports merge into systemic",
-                 "issues with a risk score, on a GIS map. Role: Frontend Lead."],
+                 "issues with a risk score, on a GIS map across 4 cities."],
                 ["React 19", "FastAPI", "Neon Postgres", "Leaflet"], illus, "\n".join(css))
 
 
 def portfolio():
     a = ACC["portfolio"]
-    cmds = [("help", "work · writeups · research · lab"), ("ls work", "kalki  codedroid  campus-loop  ztees"), ("sudo hire-maher", "Access granted. Opening inbox…")]
+    cmds = [("help", "work · writeups · research · lab"), ("ls work", "kalki  ztees  civic-sathi  campus-loop"), ("sudo hire-maher", "Access granted. Opening inbox…")]
     css, rows = [f"@keyframes blink{{50%{{opacity:0}}}}.cur{{animation:blink 1s steps(1) infinite}}"], []
     cyc = 10
     for i, (c, out) in enumerate(cmds):
@@ -522,7 +551,7 @@ def portfolio():
 <circle cx="470" cy="112" r="5" fill="{a}"/>
 <text class="mono" x="470" y="200" text-anchor="middle" font-size="9.5" letter-spacing="1.2" fill="{DIM}">R3F · CUSTOM GLSL</text>"""
     return card("04", "portfolio", "CINEMATIC PORTFOLIO", "LIVE", "maherbhatt.me",
-                ["A cinematic personal site: a 3D sculpture with custom shaders,", "a working terminal, generative Web Audio, CTF writeups,",
+                ["A cinematic personal site: a 3D sculpture with custom shaders,", "a working terminal, BSides CTF writeups, VIBE-SAFE research,",
                  "and its own Payload CMS with scheduled publishing."],
                 ["Next.js 16", "React Three Fiber", "GSAP", "Payload CMS"], illus, "\n".join(css))
 
@@ -591,9 +620,9 @@ def ztees():
 <g class="ok"><rect x="432" y="120" width="128" height="30" rx="15" fill="{a}" fill-opacity=".14"/><path d="M452,135 l4,4 l7,-8" fill="none" stroke="{a}" stroke-width="1.8" stroke-linecap="round"/>
 <text class="mono" x="472" y="139.5" font-size="10.5" fill="{a}">Order placed</text></g>"""
     return card("06", "ztees", "CLIENT · D2C STREETWEAR", "IN PRODUCTION · LIVE", "Z Tees",
-                ["A drop-based streetwear store: 61 designs, instant filters,", "two-tap WhatsApp ordering with UPI guidance, and a private",
-                 "owner console for stock, orders and media. Built in ~2 days."],
-                ["React", "TypeScript", "Supabase", "Framer Motion"], illus, css)
+                ["A drop-based streetwear store: 70 designs, instant filters,", "two-tap WhatsApp ordering with UPI guidance, and a private",
+                 "owner console for stock, orders and media."],
+                ["React", "TypeScript", "Supabase", "Expo"], illus, css)
 
 
 def cip():
@@ -625,10 +654,10 @@ def journey():
     W, H = 1200, 330
     ms = [("2025", "B.Tech CSE begins", "ITM SLS BARODA"),
           ("APR 2026", "Python Dev Intern", "QSKILL · LETTER OF REC."),
-          ("2026", "K.A.L.K.I. ships", "MICROSOFT STORE"),
-          ("2026", "BSides Vadodara", "2ND BUG BOUNTY · 4TH CTF"),
-          ("2026", "Founded Qavironel", "DESIGN & ENGINEERING STUDIO"),
-          ("NOW", "SIH 2026 · v1.5", "+ MULTI-AGENT LLM RESEARCH")]
+          ("SEP 2026", "BSides CTFs", "VADODARA 2ND · MUMBAI CTF7"),
+          ("NOV 2026", "Qavironel & Neurix", "STUDIO LAUNCH · COO"),
+          ("DEC 2026", "K.A.L.K.I. v2.4.1", "MICROSOFT STORE · GETKALKI"),
+          ("NOW", "VIBE-SAFE & AI", "SECURITY RESEARCH · SHIPPING")]
     cols = [ACC[k] for k in ("campus", "codedroid", "kalki", "civic", "qavironel", "portfolio")]
     xs = [100 + i * 200 for i in range(6)]
     ys = [180 if i % 2 == 0 else 150 for i in range(6)]
@@ -666,7 +695,7 @@ def journey():
 <circle r="3" fill="#FFFFFF" opacity="0"><animateMotion dur="7s" begin="3.4s" repeatCount="indefinite"><mpath xlink:href="#trail"/></animateMotion>
 <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.05;.95;1" dur="7s" begin="3.4s" repeatCount="indefinite"/></circle>
 {''.join(nodes)}"""
-    return svg(W, H, "Journey: 2025 B.Tech CSE; April 2026 Python intern at QSkill; K.A.L.K.I. on the Microsoft Store; BSides Vadodara 2nd bug bounty and 4th CTF; founded Qavironel Technologies; now SIH 2026 and multi-agent LLM research.",
+    return svg(W, H, "Journey: 2025 B.Tech CSE; April 2026 Python intern at QSkill; BSides Vadodara 2nd bug bounty and BSides Mumbai CTF7; November 2026 Qavironel Technologies launch and Neurix Studio COO; December 2026 K.A.L.K.I. v2.4.1 on Microsoft Store and getkalki.xyz; now VIBE-SAFE security research and product shipping.",
                frame(W, H, ACC["qavironel"], inner, glow_op=.08), css)
 
 
